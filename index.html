@@ -2049,6 +2049,93 @@
     .stage-card.now { border-top-color: var(--orange); background: var(--orange-soft); box-shadow: inset 0 0 0 1px rgba(255, 107, 26, 0.35); }
     .stage-card.now .stage-list li::before { content: "→"; color: var(--orange); }
 
+    /* =========================================================
+       13b. STATUS REPORTS (one tab per sprint week)
+       ========================================================= */
+    .rp-wrap { display: grid; gap: clamp(1rem, 2.4vh, 1.5rem); }
+    .rp-weeks { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+    .rp-weeks .tab-btn { width: auto; padding: 0.45rem 0.95rem; font-size: 0.98rem; border-color: var(--line-soft); }
+    .rp-weeks .tab-btn[aria-selected="true"] { border-color: var(--orange); }
+    .rp-weeks .rp-wk-state { font-family: var(--font-mono); font-size: 0.75rem; color: var(--cyan); }
+
+    .rp { display: grid; gap: clamp(1rem, 2.4vh, 1.5rem); }
+    .rp-top {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 0.5rem 1.25rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--line-soft);
+    }
+    .rp-top h3 { font-size: var(--fs-h3); color: var(--ice); }
+    .rp-top .mono { color: var(--muted); }
+    .rp-top .mono b { color: var(--white); font-weight: 500; }
+    .tag-ontrack { color: var(--cyan); border: 1px solid var(--cyan); }
+    .tag-ontrack::before { background: var(--cyan); }
+
+    .rp-summary {
+      display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      gap: clamp(1rem, 3vw, 2.5rem); align-items: start;
+    }
+    .rp-summary .statement { font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.55rem); max-width: 40ch; }
+    .rp-kicker { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); margin-bottom: 0.5rem; }
+
+    .rp-facts { display: grid; gap: 0; border-top: 1px solid var(--line); }
+    .rp-facts div {
+      display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem;
+      padding: 0.7rem 0; border-bottom: 1px solid var(--line-soft);
+    }
+    .rp-facts dt { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); padding-top: 0.2rem; }
+    .rp-facts dd { margin: 0; color: var(--ice); font-size: 0.97rem; line-height: 1.45; }
+    .rp-facts .risk { color: var(--orange); }
+
+    .rp-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(0.75rem, 1.5vw, 1.25rem); }
+    .rp-col {
+      padding: 0.9rem 1rem 0.6rem;
+      border-top: 2px solid var(--cyan);
+      background: rgba(10, 34, 80, 0.45);
+      border-radius: 0 0 var(--radius-m) var(--radius-m);
+    }
+    .rp-col.next {
+      border-top: 2px dashed var(--orange);
+      background: transparent;
+      outline: 1px dashed var(--line-soft);
+      outline-offset: -1px;
+    }
+    .rp-col-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; margin-bottom: 0.4rem; }
+    .rp-col-head h4 { font-size: 1.15rem; }
+    .rp-col-head .mono { font-size: 0.8rem; color: var(--cyan); }
+    .rp-col.next .rp-col-head .mono { color: var(--orange); }
+    .rp-tasks li {
+      display: grid; grid-template-columns: 1.1rem minmax(0, 1fr) auto; gap: 0.5rem;
+      align-items: baseline; padding: 0.55rem 0; border-top: 1px solid var(--line-soft);
+      font-size: 0.95rem; line-height: 1.4; color: var(--ice);
+    }
+    .rp-tasks li::before { font-family: var(--font-mono); color: var(--cyan); content: "✓"; }
+    .rp-col.next .rp-tasks li::before { content: "→"; color: var(--orange); }
+    .rp-owner { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); white-space: nowrap; }
+
+    .rp-lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+    .rp-lower h4 { font-size: 1.1rem; margin-bottom: 0.7rem; display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; }
+    .rp-lower h4 .mono { font-size: 0.8rem; color: var(--muted); font-weight: 400; }
+    .rp-principles { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 0.35rem 1rem; font-size: 0.92rem; }
+    .rp-principles li { display: grid; grid-template-columns: 1.1rem 1fr; gap: 0.4rem; color: var(--ice); line-height: 1.35; }
+    .rp-principles li::before { content: "✓"; font-family: var(--font-mono); color: var(--cyan); }
+    .rp-principles li.off { color: var(--muted); }
+    .rp-principles li.off::before { content: "○"; color: var(--orange); }
+    .rp-reflect {
+      margin: 0; padding-left: 1rem; border-left: 2px solid var(--orange);
+      color: var(--ice); font-size: 0.98rem; line-height: 1.6;
+    }
+    .rp-reflect p { max-width: 68ch; }
+    .rp-goal { font-size: var(--fs-small); color: var(--muted); max-width: 90ch; }
+    .rp-goal strong { color: var(--ice); font-weight: 600; }
+
+    @media (max-width: 900px) {
+      .rp-summary, .rp-work, .rp-lower { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 600px) {
+      .rp-facts div { grid-template-columns: 1fr; gap: 0.2rem; }
+      .rp-tasks li { grid-template-columns: 1.1rem minmax(0, 1fr); }
+      .rp-owner { grid-column: 2; }
+    }
+
     .cl-goal p { font-size: clamp(1rem, 0.92rem + 0.45vw, 1.25rem); line-height: 1.45; }
     .cl-goal .cl-test { margin-top: 0.6rem; font-family: var(--font-body); font-weight: 500; font-size: var(--fs-small); color: var(--orange); }
 
@@ -2150,8 +2237,9 @@
           <li><a href="#demo" data-menu-item="demo"><span class="menu-num" aria-hidden="true">10</span>Client Demo</a></li>
           <li><a href="#changelog" data-menu-item="changelog"><span class="menu-num" aria-hidden="true">11</span>Change Log</a></li>
           <li><a href="#status" data-menu-item="status"><span class="menu-num" aria-hidden="true">12</span>Project Status</a></li>
-          <li><a href="#journal" data-menu-item="journal"><span class="menu-num" aria-hidden="true">13</span>Our Journal</a></li>
-          <li><a href="#product" data-menu-item="product"><span class="menu-num" aria-hidden="true">14</span>Our Product</a></li>
+          <li><a href="#reports" data-menu-item="reports"><span class="menu-num" aria-hidden="true">13</span>Status Reports</a></li>
+          <li><a href="#journal" data-menu-item="journal"><span class="menu-num" aria-hidden="true">14</span>Our Journal</a></li>
+          <li><a href="#product" data-menu-item="product"><span class="menu-num" aria-hidden="true">15</span>Our Product</a></li>
         </ol>
       </div>
     </nav>
@@ -2955,6 +3043,94 @@
             </ul>
           </li>
         </ol>
+      </div>
+    </section>
+
+    <!-- ===================== STATUS REPORTS (weekly, during the sprint) ===================== -->
+    <!-- To add a new week:
+         1. Copy the Week 10 tab button, change its id, aria-controls and label (for example rt-w11 / rp-w11 / Week 11).
+            Put the newest week first, give it aria-selected="true", and set the older ones to aria-selected="false" tabindex="-1".
+         2. Copy the whole <div class="tab-panel" id="rp-w10"> block, change its id and aria-labelledby to match,
+            fill in the new report, and add "hidden" to the older week's panel. -->
+    <section class="panel compact" id="reports" data-menu="reports" data-label="Status Reports" aria-labelledby="reports-heading">
+      <div class="panel-inner">
+        <div class="panel-head">
+          <h2 class="h2" id="reports-heading" data-heading tabindex="-1">Weekly Status Reports</h2>
+          <p class="lede">One report for every week of the Build sprint. Pick a week.</p>
+        </div>
+
+        <div class="rp-wrap" data-tabs>
+          <div class="rp-weeks" role="tablist" aria-label="Report weeks">
+            <button class="tab-btn" role="tab" id="rt-w10" aria-controls="rp-w10" aria-selected="true"><span class="marker" aria-hidden="true"></span>Week 10 <span class="rp-wk-state">On track</span></button>
+          </div>
+
+          <div class="tab-panel rp" role="tabpanel" id="rp-w10" aria-labelledby="rt-w10" tabindex="0">
+            <div class="rp-top">
+              <h3>Week 10 report</h3>
+              <p class="mono">Author <b>Robert</b> · Filed Nov 4, 2026</p>
+            </div>
+
+            <div class="rp-summary">
+              <div>
+                <p class="rp-kicker">Executive summary</p>
+                <p class="statement">The prototype app was successfully setup with a database for storage and all links and features are working.</p>
+                <p class="muted" style="margin-top:0.8rem">Database was having issues with setup but now is working and the app requires sign in to ensure that data for each driver is saved correctly. This also prevents anyone else from tampering with data if they have the link to the hosted app site.</p>
+              </div>
+              <dl class="rp-facts">
+                <div><dt>Health</dt><dd><span class="tag tag-ontrack">On track</span></dd></div>
+                <div><dt>Client contact</dt><dd>Brief chat with client on phone regarding the app. Technical support on data saving and exporting with the app.</dd></div>
+                <div><dt>Risks</dt><dd class="risk">Data storage limits.</dd></div>
+                <div><dt>Blockers</dt><dd>None</dd></div>
+              </dl>
+            </div>
+
+            <div class="rp-work">
+              <div class="rp-col">
+                <div class="rp-col-head"><h4>Done this week</h4><span class="mono">4 completed</span></div>
+                <ul class="rp-tasks">
+                  <li><span>Identify key metrics to highlight in UI and other useful tools</span><span class="rp-owner">Eric</span></li>
+                  <li><span>Generate app prototype with Claude</span><span class="rp-owner">Daniel</span></li>
+                  <li><span>Work on storage solution for application on Firebase</span><span class="rp-owner">Tasnia</span></li>
+                  <li><span>Update prototype based off feedback and link storage to live app</span><span class="rp-owner">Robert</span></li>
+                </ul>
+              </div>
+              <div class="rp-col next">
+                <div class="rp-col-head"><h4>Plan for next week</h4><span class="mono">Up next</span></div>
+                <ul class="rp-tasks">
+                  <li><span>Draft User Guide for app</span><span class="rp-owner">Robert</span></li>
+                  <li><span>Compile app development summary</span><span class="rp-owner">Daniel</span></li>
+                  <li><span>Update artifact site with working app status</span><span class="rp-owner">Tasnia</span></li>
+                  <li><span>Research other trucking apps and flag successes</span><span class="rp-owner">Eric</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="rp-lower">
+              <div>
+                <h4>Design principles check <span class="mono">8 of 9 applied</span></h4>
+                <ol class="rp-principles">
+                  <li>Design meaningful systems</li>
+                  <li>User-first design</li>
+                  <li>Remember the why</li>
+                  <li>Everything on the screen is intentional</li>
+                  <li>Accessibility as a foundation</li>
+                  <li>Look, presentation and content</li>
+                  <li>Consistency</li>
+                  <li>Error prevention and recovery</li>
+                  <li class="off">Creative exploration <span class="sr-only">(not checked this week)</span></li>
+                </ol>
+              </div>
+              <div>
+                <h4>What we learned</h4>
+                <blockquote class="rp-reflect">
+                  <p>One of the main things we learned this week was maintaining faith in our ultimate goal, while developing solutions that may not initially work as we wished. Through perseverance, attention to detail, brainstorm sessions, and experimentation, we pushed through and successfully perfected the database setup and ensured it worked as intended. Our combined faith and belief in the successful outcome, paved the way by keeping the team engaged through completion.</p>
+                </blockquote>
+              </div>
+            </div>
+
+            <p class="rp-goal"><strong>Project goal.</strong> Our project will help VMR Trucking track daily load deliveries and store shipment information as it happens, so everything needed for taxes is ready at the end of the year. We’ll know we succeeded when bookkeeping becomes faster and more accurate, and the solution should also work for other small trucking businesses that still keep their books on paper.</p>
+          </div>
+        </div>
       </div>
     </section>
 
