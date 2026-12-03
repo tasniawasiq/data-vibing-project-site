@@ -2159,6 +2159,24 @@
       .rp-owner { grid-column: 2; }
     }
 
+    /* =========================================================
+       13c. TEST PLANS (one tab per round of testing)
+       ========================================================= */
+    .tp-summary { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+    .tp-score { font-family: var(--font-display); font-weight: 700; font-size: clamp(2.2rem, 1.6rem + 2vw, 3.4rem); color: var(--cyan); line-height: 1; }
+    .tp-score span { font-size: 0.45em; color: var(--muted); font-weight: 500; margin-left: 0.35rem; }
+    .tp-cases .cl-id { width: 3rem; }
+    .tag-pass { color: var(--cyan); border: 1px solid var(--cyan); white-space: nowrap; }
+    .tag-pass::before { background: var(--cyan); }
+    .tag-fail { color: var(--orange); border: 1px solid var(--orange); white-space: nowrap; }
+    .tag-fail::before { background: transparent; border-radius: 0; width: 8px; height: 2px; background-color: var(--orange); }
+    .tp-template { display: grid; gap: 0.75rem; padding: 1rem 1.1rem; border: 1px dashed var(--line-soft); border-radius: var(--radius-m); }
+    .tp-template-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0.5rem 1rem; }
+    .tp-template-head h4 { font-size: 1.15rem; }
+    .tp-template .cl-table td { color: var(--muted); font-style: italic; }
+    .tp-copy-note { font-size: var(--fs-small); color: var(--cyan); min-height: 1.2em; }
+    @media (max-width: 900px) { .tp-summary { grid-template-columns: 1fr; } }
+
     .cl-goal p { font-size: clamp(1rem, 0.92rem + 0.45vw, 1.25rem); line-height: 1.45; }
     .cl-goal .cl-test { margin-top: 0.6rem; font-family: var(--font-body); font-weight: 500; font-size: var(--fs-small); color: var(--orange); }
 
@@ -2261,8 +2279,9 @@
           <li><a href="#changelog" data-menu-item="changelog"><span class="menu-num" aria-hidden="true">11</span>Change Log</a></li>
           <li><a href="#status" data-menu-item="status"><span class="menu-num" aria-hidden="true">12</span>Project Status</a></li>
           <li><a href="#reports" data-menu-item="reports"><span class="menu-num" aria-hidden="true">13</span>Status Reports</a></li>
-          <li><a href="#journal" data-menu-item="journal"><span class="menu-num" aria-hidden="true">14</span>Our Journal</a></li>
-          <li><a href="#product" data-menu-item="product"><span class="menu-num" aria-hidden="true">15</span>Our Product</a></li>
+          <li><a href="#test-plan" data-menu-item="test-plan"><span class="menu-num" aria-hidden="true">14</span>Test Plan</a></li>
+          <li><a href="#journal" data-menu-item="journal"><span class="menu-num" aria-hidden="true">15</span>Our Journal</a></li>
+          <li><a href="#product" data-menu-item="product"><span class="menu-num" aria-hidden="true">16</span>Our Product</a></li>
         </ol>
       </div>
     </nav>
@@ -3293,6 +3312,130 @@
       </div>
     </section>
 
+    <!-- ===================== TEST PLAN (one tab per round of testing) ===================== -->
+    <!-- To add a new round of testing:
+         1. Copy the Week 13 tab button, change its id, aria-controls and label (for example tt-w14 / tp-w14 / Week 14).
+            Put the newest week first, give it aria-selected="true", and set the older ones to aria-selected="false" tabindex="-1".
+         2. Copy the whole <div class="tab-panel rp" id="tp-w13"> block, change its id and aria-labelledby to match,
+            fill in the new test cases (one <tr> per case), and add "hidden" to the older week's panel.
+            Use <span class="tag tag-pass">Pass</span> or <span class="tag tag-fail">Fail</span> for the result. -->
+    <section class="panel compact" id="test-plan" data-menu="test-plan" data-label="Test Plan" aria-labelledby="testplan-heading">
+      <div class="panel-inner">
+        <div class="panel-head">
+          <h2 class="h2" id="testplan-heading" data-heading tabindex="-1">Test Plan</h2>
+          <p class="lede">How we checked that the app works for a real driver, case by case. Our reusable template is at the bottom.</p>
+        </div>
+
+        <div class="rp-wrap" data-tabs>
+          <div class="rp-weeks" role="tablist" aria-label="Test plan weeks">
+            <button class="tab-btn" role="tab" id="tt-w13" aria-controls="tp-w13" aria-selected="true"><span class="marker" aria-hidden="true"></span>Week 13 <span class="rp-wk-state">5 of 5 passed</span></button>
+          </div>
+
+          <div class="tab-panel rp" role="tabpanel" id="tp-w13" aria-labelledby="tt-w13" tabindex="0">
+            <div class="rp-top">
+              <h3>Week 13 test plan</h3>
+              <p class="mono">Team <b>Data Vibing</b> · Exported Dec 2, 2026</p>
+            </div>
+
+            <div class="tp-summary">
+              <div>
+                <p class="rp-kicker">What we tested</p>
+                <p class="statement">The app downloading onto a phone and saving data.</p>
+                <p class="muted" style="margin-top:0.8rem">Tested by Robert’s father, who is also a trucker, so the app was checked by someone who does the job every day.</p>
+              </div>
+              <dl class="rp-facts">
+                <div><dt>Result</dt><dd><p class="tp-score">5/5<span>passed</span></p></dd></div>
+                <div><dt>Tester</dt><dd>Robert’s father, a trucker</dd></div>
+                <div><dt>Screens</dt><dd>Phone Browser, Export, External Links, Location Permissions, Truck Login</dd></div>
+              </dl>
+            </div>
+
+            <table class="cl-table tp-cases">
+              <caption class="sr-only">Week 13 test cases and results</caption>
+              <thead>
+                <tr><th scope="col">Case</th><th scope="col">Screen</th><th scope="col">Test scenario</th><th scope="col">Expected result</th><th scope="col">Result</th><th scope="col">Notes</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cl-id" data-label="Case">TC-01</td>
+                  <td data-label="Screen">Phone Browser</td>
+                  <td data-label="Test scenario">The user downloads the app to their phone: they open the app’s web page in the phone browser and install it as an app on the phone.</td>
+                  <td data-label="Expected result">The app installs on the phone, and login is seamless with the saved password and location permissions.</td>
+                  <td data-label="Result"><span class="tag tag-pass">Pass</span></td>
+                  <td data-label="Notes">Downloaded successfully and can log in without issue.</td>
+                </tr>
+                <tr>
+                  <td class="cl-id" data-label="Case">TC-02</td>
+                  <td data-label="Screen">Export</td>
+                  <td data-label="Test scenario">The user needs an ad-hoc report of their logs, so they export their data from the app into a CSV file.</td>
+                  <td data-label="Expected result">The file exports with the correct column headers in the CSV file.</td>
+                  <td data-label="Result"><span class="tag tag-pass">Pass</span></td>
+                  <td data-label="Notes">CSV file exported successfully with the correct data and column headers.</td>
+                </tr>
+                <tr>
+                  <td class="cl-id" data-label="Case">TC-03</td>
+                  <td data-label="Screen">External Links</td>
+                  <td data-label="Test scenario">The user selects the Navigation pane to open their maps, then checks the CHP Traffic Report pane for the daily update.</td>
+                  <td data-label="Expected result">Both panes open the external app or website.</td>
+                  <td data-label="Result"><span class="tag tag-pass">Pass</span></td>
+                  <td data-label="Notes">Both work without issues.</td>
+                </tr>
+                <tr>
+                  <td class="cl-id" data-label="Case">TC-04</td>
+                  <td data-label="Screen">Location Permissions</td>
+                  <td data-label="Test scenario">The user wants to see the weather forecast in the app, so they give the app permission to use their location.</td>
+                  <td data-label="Expected result">The weather forecast loads the temperature and status image for the day.</td>
+                  <td data-label="Result"><span class="tag tag-pass">Pass</span></td>
+                  <td data-label="Notes">Weather loaded almost instantly after permissions were enabled.</td>
+                </tr>
+                <tr>
+                  <td class="cl-id" data-label="Case">TC-05</td>
+                  <td data-label="Screen">Truck Login</td>
+                  <td data-label="Test scenario">The user needs a different truck for the day, so they use a different profile from their usual one.</td>
+                  <td data-label="Expected result">All data is still organized correctly by truck on the dashboard, while the main screen shows only that truck profile.</td>
+                  <td data-label="Result"><span class="tag tag-pass">Pass</span></td>
+                  <td data-label="Notes">The All drivers drop-down on the dashboard works.</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div>
+              <h4 style="font-size:1.1rem;margin-bottom:0.7rem">What failed, and what we changed</h4>
+              <blockquote class="rp-reflect">
+                <p>Everything seems to be working as expected. Nothing changed from the last iteration besides making sure it’s working for the final demo.</p>
+              </blockquote>
+            </div>
+          </div>
+        </div>
+
+        <div class="tp-template" id="test-template">
+          <div class="tp-template-head">
+            <h4>Our reusable test case template</h4>
+            <button class="btn btn-ghost" type="button" id="tp-copy">Copy template</button>
+          </div>
+          <p class="muted" style="font-size:var(--fs-small)">Fill in one row for every case you test. Copy it into a doc or sheet for the next round.</p>
+          <table class="cl-table">
+            <caption class="sr-only">Blank test case template</caption>
+            <thead>
+              <tr><th scope="col">Case</th><th scope="col">Screen</th><th scope="col">Test scenario</th><th scope="col">Expected result</th><th scope="col">Pass / Fail</th><th scope="col">Notes</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="cl-id" data-label="Case">TC-01</td>
+                <td data-label="Screen">Which screen?</td>
+                <td data-label="Test scenario">What does the user try to do?</td>
+                <td data-label="Expected result">What should happen?</td>
+                <td data-label="Pass / Fail">Pass or Fail</td>
+                <td data-label="Notes">What actually happened?</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="mono muted" style="font-size:0.8rem">Before testing: what are you testing, and who tests it? After testing: what failed, and what you changed.</p>
+          <p class="tp-copy-note" id="tp-copy-note" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== OUR JOURNAL ===================== -->
     <section class="panel" id="journal" data-menu="journal" data-label="Our Journal" aria-labelledby="journal-heading">
       <div class="panel-inner journal-inner">
@@ -3788,6 +3931,33 @@
         });
       });
     });
+
+    /* ---------- Test plan: copy the blank template ---------- */
+    (function () {
+      var btn = document.getElementById('tp-copy');
+      var note = document.getElementById('tp-copy-note');
+      if (!btn) return;
+      var text = [
+        'TEST PLAN',
+        'What are you testing?:',
+        'Who tests it?:',
+        '',
+        'Case | Screen | Test scenario | Expected result | Pass / Fail | Notes',
+        'TC-01 |  |  |  |  | ',
+        'TC-02 |  |  |  |  | ',
+        'TC-03 |  |  |  |  | ',
+        '',
+        'What failed, and what you changed:'
+      ].join('\n');
+      btn.addEventListener('click', function () {
+        function done(ok) { note.textContent = ok ? 'Template copied.' : 'Copy did not work here. Select the table and copy it instead.'; }
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+          } else { done(false); }
+        } catch (e) { done(false); }
+      });
+    })();
 
     /* ---------- Opening: entrance, greeting, and team interactions ---------- */
     var home = $('#home');
