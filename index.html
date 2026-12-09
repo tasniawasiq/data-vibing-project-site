@@ -1932,8 +1932,8 @@
       border-radius: 14px;
     }
 
-    /* Phones and narrow tablets: vertical journal, bubble beside each date */
-    @media (max-width: 760px) {
+    /* Phones, tablets and smaller laptops: vertical journal, bubble beside each date */
+    @media (max-width: 1279px) {
       .journal-line { grid-template-columns: 1fr; padding-top: 0; gap: 1.5rem; }
       .journal-line::before { top: 0; bottom: 0; left: 10px; right: auto; width: 1px; height: auto; background: var(--line); }
       .j-entry { justify-items: start; text-align: left; padding-left: 0; }
