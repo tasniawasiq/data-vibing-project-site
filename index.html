@@ -914,6 +914,7 @@
     .home-actions { display: grid; justify-items: center; gap: 0.75rem; }
     .home-tagline { color: var(--ice); font-size: var(--fs-lede); text-align: center; max-width: 40ch; }
     .home-inner .title-rule { transform: scaleX(1); }
+    .title-trigger { cursor: default; }
     .nav-tip { font-size: var(--fs-small); color: var(--muted); }
     .nav-tip .touch { display: none; }
     @media (hover: none), (pointer: coarse) {
@@ -2215,11 +2216,12 @@
       border: 1px solid var(--line-soft);
       transition: transform 0.3s var(--ease), border-color 0.3s ease, box-shadow 0.3s ease;
     }
-    .bio::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--accent); }
-    .bio:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 30px -18px var(--accent); }
+    .bio::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 3px; background: var(--line); transition: background-color 0.3s ease; }
+    .bio:hover, .bio:focus-within { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 14px 30px -18px var(--accent); }
+    .bio:hover::before, .bio:focus-within::before { background: var(--accent); }
     .bio-portrait {
       height: clamp(150px, 22vh, 200px); display: flex; justify-content: center; align-items: flex-end;
-      background: radial-gradient(120% 90% at 50% 100%, color-mix(in srgb, var(--accent) 28%, transparent), transparent 70%);
+      background: radial-gradient(120% 90% at 50% 100%, rgba(39, 217, 255, 0.14), transparent 70%);
       border-bottom: 1px solid var(--line-soft);
     }
     .bio-portrait { overflow: hidden; }
@@ -2227,7 +2229,8 @@
     .bio-portrait .fig .mouth-happy { opacity: 1; }
     .bio-portrait .fig .mouth-bored, .bio-portrait .fig .lids { opacity: 0; }
     .bio-body { display: grid; align-content: start; gap: 0.5rem; padding: 1rem 1.1rem 1.2rem; }
-    .bio-role { font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent); letter-spacing: 0.02em; }
+    .bio-role { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); letter-spacing: 0.02em; transition: color 0.3s ease; }
+    .bio:hover .bio-role, .bio:focus-within .bio-role { color: var(--accent); }
     .bio h3 { font-size: clamp(1.15rem, 1rem + 0.5vw, 1.4rem); color: var(--white); line-height: 1.2; }
     .bio-line { color: var(--ice); font-size: 0.98rem; line-height: 1.5; }
     .bio-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.2rem; }
@@ -2406,9 +2409,9 @@
     <section class="panel" id="home" data-menu="home" data-label="Home" aria-labelledby="home-heading">
       <div class="panel-inner home-inner">
         <h1 class="home-title" id="home-heading" data-heading tabindex="-1">
-          <button class="title-trigger" id="title-trigger" type="button" aria-expanded="false" aria-controls="hello-message">
+          <span class="title-trigger" id="title-trigger">
             <span class="bracket" aria-hidden="true">&lt;</span>Data Vibing<span class="bracket" aria-hidden="true">&gt;</span>
-          </button>
+          </span>
         </h1>
         <div class="title-rule" aria-hidden="true"></div>
         <p class="home-tagline">Our CIS 5040 Human-Centered Design project with VMR Trucking.</p>
@@ -2451,10 +2454,6 @@
             <noscript><p class="crew-fallback">Team: Daniel Ramirez, Robert Zepeda, Tasnia Binte Wasiq, and Eric Harris.</p></noscript>
           </figure>
 
-          <div class="hello" id="hello-message" role="status" hidden>
-            <p class="hello-greeting">Hey there!</p>
-          </div>
-
         </div>
 
         <div class="home-actions">
@@ -2479,7 +2478,6 @@
               <p class="bio-role">Planning &amp; dev notes</p>
               <h3>Daniel Ramirez</h3>
               <p class="bio-line">Kept our development notes and planned each sprint’s next steps.</p>
-              <ul class="bio-tags" aria-label="What Daniel owned"><li>Dev notes</li><li>Sprint planning</li><li>Week 12 report</li></ul>
             </div>
           </li>
           <!-- Robert Zepeda: edit the role, the one-line bio and the tags below -->
@@ -2489,7 +2487,6 @@
               <p class="bio-role">Client lead</p>
               <h3>Robert Zepeda</h3>
               <p class="bio-line">Our voice with Violeta: ran the interview and demo, then built Draft 2.</p>
-              <ul class="bio-tags" aria-label="What Robert owned"><li>Client contact</li><li>Demo lead</li><li>Draft 2</li></ul>
             </div>
           </li>
           <!-- Tasnia Binte Wasiq: edit the role, the one-line bio and the tags below -->
@@ -2499,7 +2496,6 @@
               <p class="bio-role">Design &amp; build</p>
               <h3>Tasnia Binte Wasiq</h3>
               <p class="bio-line">Designed and built VMR Log and this site, and set up our Firebase storage.</p>
-              <ul class="bio-tags" aria-label="What Tasnia owned"><li>VMR Log</li><li>This site</li><li>Firebase</li></ul>
             </div>
           </li>
           <!-- Eric Harris: edit the role, the one-line bio and the tags below -->
@@ -2509,7 +2505,6 @@
               <p class="bio-role">Research &amp; UX</p>
               <h3>Eric Harris</h3>
               <p class="bio-line">Found the numbers that matter, studied other trucking apps, and pushed for bigger touch targets.</p>
-              <ul class="bio-tags" aria-label="What Eric owned"><li>Key metrics</li><li>App research</li><li>Week 11 report</li></ul>
             </div>
           </li>
         </ul>
@@ -4174,7 +4169,6 @@
     /* ---------- Opening: entrance, greeting, and team interactions ---------- */
     var home = $('#home');
     var trigger = $('#title-trigger');
-    var hello = $('#hello-message');
     var crew = $('#crew');
     var crewRow = $('#crew-row');
     var people = $$('.person-btn');
@@ -4195,10 +4189,10 @@
     }
 
     /* Greeting: title glow, underline, team reacts, message + Begin button */
+    var helloOpen = false;
     function setHello(open) {
-      if (open === !hello.hidden) return;
-      hello.hidden = !open;
-      trigger.setAttribute('aria-expanded', String(open));
+      if (open === helloOpen) return;
+      helloOpen = open;
       crew.classList.toggle('is-awake', open);
       home.classList.toggle('is-greeted', open);
       if (open) {
@@ -4209,12 +4203,9 @@
         setTimeout(function () { act('daniel', 'do-nod', 900); }, 650);
       }
     }
+    /* Pointing at the title makes the team wave; it stops when the pointer leaves */
     trigger.addEventListener('mouseenter', function () { if (finePointer.matches) setHello(true); });
-    trigger.addEventListener('focus', function () { if (matches(trigger, ':focus-visible')) setHello(true); });
-    trigger.addEventListener('click', function () {
-      if (hello.hidden) setHello(true);
-      else if (Date.now() - helloOpenedAt > 600) setHello(false);
-    });
+    trigger.addEventListener('mouseleave', function () { setHello(false); });
 
     /* Member selection: hover (mouse), keyboard focus, or tap/click/Enter/Space */
     var sel = { hover: null, focus: null, pinned: null };
