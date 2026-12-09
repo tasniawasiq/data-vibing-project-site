@@ -246,8 +246,8 @@
     .section-tabs ol::-webkit-scrollbar { display: none; }
     .section-tabs a {
       display: inline-flex; align-items: center; white-space: nowrap;
-      min-height: 42px; padding: 0 clamp(0.4rem, 0.42vw, 0.7rem);
-      font-family: var(--font-display); font-weight: 500; font-size: clamp(0.84rem, 0.78rem + 0.15vw, 0.95rem);
+      min-height: 42px; padding: 0 clamp(0.34rem, 0.36vw, 0.7rem);
+      font-family: var(--font-display); font-weight: 500; font-size: clamp(0.8rem, 0.62rem + 0.2vw, 0.95rem);
       color: var(--muted); text-decoration: none;
       border-bottom: 2px solid transparent; margin-bottom: -1px;
       transition: color 0.2s ease, border-color 0.2s ease;
@@ -2261,6 +2261,15 @@
       .heard-notes { grid-template-columns: 1fr; }
     }
 
+    /* Final product */
+    .final { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+    .final-copy { display: grid; gap: 1rem; justify-items: start; }
+    .final-shot { margin: 0; }
+    .final-open[hidden] { display: none; }
+    .final-frame { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(10, 34, 80, 0.9), rgba(4, 13, 33, 0.9)); }
+    .final-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    @media (max-width: 900px) { .final { grid-template-columns: 1fr; } }
+
     /* Videos */
     .videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
     .video-slot { margin: 0; display: grid; gap: 0.85rem; }
@@ -2394,6 +2403,7 @@
         <li><a href="#journal" data-menu-item="journal">Journal</a></li>
         <li><a href="#videos" data-menu-item="videos">Videos</a></li>
         <li><a href="#product" data-menu-item="product">Prototype</a></li>
+        <li><a href="#final" data-menu-item="final">Final Product</a></li>
       </ol>
     </nav>
   </header>
@@ -3852,7 +3862,7 @@
             <p class="draft-note"><span class="tag tag-live">Live with a database</span> Netlify + Firebase. Tested by a trucker on Dec 2: 5 of 5 passed.</p>
             <a class="btn btn-primary" href="https://vmrtrucking.netlify.app/" target="_blank" rel="noopener">Open the prototype <span class="arrow" aria-hidden="true">↗</span></a>
             <p class="draft-tip muted">Sign-in needed: ask the team for an account.</p>
-            <a class="btn btn-ghost next-link" href="#closing" data-focus-heading>Our closing thought <span class="arrow" aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost next-link" href="#final" data-focus-heading>Our final product <span class="arrow" aria-hidden="true">→</span></a>
           </div>
           <div class="phones-2">
             <figure class="phone">
@@ -3874,8 +3884,30 @@
       </div>
     </section>
 
+    <!-- ===================== FINAL PRODUCT =====================
+         To fill this in: put a screenshot in the repo (for example final.png) and type its name in data-image="",
+         and paste the app link in data-link="". The "Coming Dec 16" frame and the button update on their own. -->
+    <section class="panel" id="final" data-menu="final" data-label="Final Product" aria-labelledby="final-heading">
+      <div class="panel-inner">
+        <div class="final" data-image="" data-link="">
+          <div class="final-copy">
+            <span class="tag tag-alert">Final version · Dec 2026</span>
+            <h2 class="h2" id="final-heading" data-heading tabindex="-1">Our Final Product</h2>
+            <p class="lede">The finished app we hand to Violeta.</p>
+            <a class="btn btn-primary final-open" href="#" target="_blank" rel="noopener" hidden>Open the final app <span class="arrow" aria-hidden="true">↗</span></a>
+            <a class="btn btn-ghost next-link" href="#closing" data-focus-heading>Our closing thought <span class="arrow" aria-hidden="true">→</span></a>
+          </div>
+          <figure class="final-shot">
+            <div class="final-frame">
+              <div class="video-empty"><span class="video-play" aria-hidden="true">★</span><p>Coming Dec 16</p></div>
+            </div>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== CLOSING ===================== -->
-    <section class="panel" id="closing" data-menu="product" data-label="Closing" aria-labelledby="closing-heading">
+    <section class="panel" id="closing" data-menu="final" data-label="Closing" aria-labelledby="closing-heading">
       <div class="panel-inner closing-inner">
         <h2 class="closing-quote" id="closing-heading" data-heading tabindex="-1">
           We are not designing for the client.
@@ -4141,6 +4173,15 @@
         } catch (e) { done(false); }
       });
     })();
+
+    /* ---------- Final product: show the screenshot and link once they are filled in ---------- */
+    $$('.final').forEach(function (box) {
+      var img = (box.getAttribute('data-image') || '').trim();
+      var link = (box.getAttribute('data-link') || '').trim();
+      if (img) $('.final-frame', box).innerHTML = '<img src="' + img.replace(/"/g, '') + '" alt="Our final app, as handed to Violeta" loading="lazy">';
+      var btn = $('.final-open', box);
+      if (link && btn) { btn.href = link; btn.hidden = false; }
+    });
 
     /* ---------- Videos: turn a pasted YouTube / Vimeo / Google Drive / .mp4 link into a player ---------- */
     $$('.video-slot').forEach(function (slot) {
