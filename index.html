@@ -2261,14 +2261,60 @@
       .heard-notes { grid-template-columns: 1fr; }
     }
 
-    /* Final product */
-    .final { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
+    /* Final product: live phone preview + a note that opens to show the sign-in */
+    .final { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; }
     .final-copy { display: grid; gap: 1rem; justify-items: start; }
-    .final-shot { margin: 0; }
-    .final-open[hidden] { display: none; }
-    .final-frame { position: relative; aspect-ratio: 16 / 10; border-radius: var(--radius-m); overflow: hidden; border: 1px solid var(--line); background: linear-gradient(135deg, rgba(10, 34, 80, 0.9), rgba(4, 13, 33, 0.9)); }
-    .final-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    @media (max-width: 900px) { .final { grid-template-columns: 1fr; } }
+    .final-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .final-hint { color: var(--cyan); font-family: var(--font-display); font-weight: 600; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .final-arrow::after { content: "→"; display: inline-block; color: var(--orange); font-size: 1.2em; }
+    .motion-on .final-arrow::after { animation: nudge 1.4s ease-in-out infinite; }
+    @keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(6px); } }
+    .final-stage { display: flex; align-items: center; gap: clamp(1rem, 2.5vw, 2rem); }
+    .phone-frame { width: clamp(240px, 21vw, 300px); aspect-ratio: 9 / 18.5; border-radius: 34px; border: 10px solid #0B1226; box-shadow: 0 0 0 1px var(--line), 0 24px 50px -24px rgba(39, 217, 255, 0.45); overflow: hidden; background: #fff; }
+    .phone-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .note {
+      position: relative; width: clamp(220px, 18vw, 260px); min-height: 230px; padding: 1.4rem 1.2rem 1.2rem;
+      text-align: left; color: #1B2430; background: #F6F1E7; border: 0; border-radius: 6px; cursor: pointer;
+      box-shadow: 0 18px 34px -16px rgba(0, 0, 0, 0.7); transform: rotate(-3deg);
+      transition: transform 0.35s var(--ease), box-shadow 0.35s ease;
+      font: inherit;
+    }
+    .note::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 56px; background: linear-gradient(160deg, #E9E1D0 50%, transparent 50.5%), linear-gradient(200deg, #E9E1D0 50%, transparent 50.5%); background-size: 50% 100%; background-position: left top, right top; background-repeat: no-repeat; border-radius: 6px 6px 0 0; transition: opacity 0.3s ease; }
+    .motion-on .note:not(.was-opened) { animation: noteBob 2.6s ease-in-out infinite; }
+    @keyframes noteBob { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(-3deg) translateY(-6px); } }
+    .note-front, .note-inside { display: grid; gap: 0.45rem; transition: opacity 0.3s ease, visibility 0.3s; }
+    .note-front { position: absolute; inset: 0; place-content: center; justify-items: center; text-align: center; padding: 1rem; }
+    .note-seal { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #C2410C; color: #fff; font-size: 1.4rem; box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.5); }
+    .note-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; color: #1B2430; }
+    .note-cta { font-family: var(--font-mono); font-size: 0.8rem; color: #5A4A35; }
+    .note-inside { visibility: hidden; opacity: 0; }
+    .note-hi { font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; }
+    .note-line { font-size: 0.95rem; color: #3A4250; }
+    .note-row { display: grid; gap: 0.1rem; padding: 0.45rem 0.6rem; background: #fff; border-radius: 6px; border: 1px solid #E2D8C3; }
+    .note-k { font-family: var(--font-mono); font-size: 0.75rem; color: #6B5A42; }
+    .note-v { font-family: var(--font-mono); font-size: 0.92rem; color: #0B1226; word-break: break-all; user-select: all; }
+    .note-sign { font-style: italic; color: #5A4A35; font-size: 0.9rem; justify-self: end; }
+    .note:focus-visible, .note.is-open { transform: rotate(0deg) scale(1.03); box-shadow: 0 24px 44px -18px rgba(0, 0, 0, 0.8); animation: none; }
+    .note:focus-visible::before, .note.is-open::before { opacity: 0; }
+    .note:focus-visible .note-front, .note.is-open .note-front { visibility: hidden; opacity: 0; }
+    .note:focus-visible .note-inside, .note.is-open .note-inside { visibility: visible; opacity: 1; }
+    /* Pointing opens it only on devices with a real cursor; on touch screens a tap opens and closes it */
+    @media (hover: hover) {
+      .note:hover { transform: rotate(0deg) scale(1.03); box-shadow: 0 24px 44px -18px rgba(0, 0, 0, 0.8); animation: none; }
+      .note:hover::before { opacity: 0; }
+      .note:hover .note-front { visibility: hidden; opacity: 0; }
+      .note:hover .note-inside { visibility: visible; opacity: 1; }
+    }
+    .note:focus-visible { outline: 3px solid var(--cyan); outline-offset: 4px; }
+    .motion-off .note, .motion-off .note:hover, .motion-off .note.is-open { transition: none; }
+    @media (max-width: 900px) {
+      .final { grid-template-columns: 1fr; }
+      .final-arrow::after { content: "↓"; }
+      .motion-on .final-arrow::after { animation-name: nudgeDown; }
+      @keyframes nudgeDown { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+      .final-stage { flex-direction: column; align-items: center; }
+      .note { width: min(100%, 300px); }
+    }
 
     /* Videos */
     .videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1rem, 2.5vw, 2rem); }
@@ -3884,24 +3930,39 @@
       </div>
     </section>
 
-    <!-- ===================== FINAL PRODUCT =====================
-         To fill this in: put a screenshot in the repo (for example final.png) and type its name in data-image="",
-         and paste the app link in data-link="". The "Coming Dec 16" frame and the button update on their own. -->
+    <!-- ===================== FINAL PRODUCT ===================== -->
     <section class="panel" id="final" data-menu="final" data-label="Final Product" aria-labelledby="final-heading">
       <div class="panel-inner">
-        <div class="final" data-image="" data-link="">
+        <div class="final">
           <div class="final-copy">
             <span class="tag tag-alert">Final version · Dec 2026</span>
             <h2 class="h2" id="final-heading" data-heading tabindex="-1">Our Final Product</h2>
-            <p class="lede">The finished app we hand to Violeta.</p>
-            <a class="btn btn-primary final-open" href="#" target="_blank" rel="noopener" hidden>Open the final app <span class="arrow" aria-hidden="true">↗</span></a>
-            <a class="btn btn-ghost next-link" href="#closing" data-focus-heading>Our closing thought <span class="arrow" aria-hidden="true">→</span></a>
-          </div>
-          <figure class="final-shot">
-            <div class="final-frame">
-              <div class="video-empty"><span class="video-play" aria-hidden="true">★</span><p>Coming Dec 16</p></div>
+            <p class="lede">Expense Log: the finished app we hand to Violeta.</p>
+            <p class="final-hint">Try it yourself. Our sign-in is in the note <span class="final-arrow" aria-hidden="true"></span></p>
+            <div class="final-actions">
+              <a class="btn btn-primary" href="https://vmrtrucking.netlify.app/" target="_blank" rel="noopener">Open the app <span class="arrow" aria-hidden="true">↗</span></a>
+              <a class="btn btn-ghost" href="#closing" data-focus-heading>Our closing thought <span class="arrow" aria-hidden="true">→</span></a>
             </div>
-          </figure>
+          </div>
+          <div class="final-stage">
+            <button class="note" id="final-note" type="button" aria-expanded="false" aria-controls="note-inside">
+              <span class="note-front" aria-hidden="true">
+                <span class="note-seal">✉</span>
+                <span class="note-title">A note for you</span>
+                <span class="note-cta">Point or tap to open</span>
+              </span>
+              <span class="note-inside" id="note-inside">
+                <span class="note-hi">Hi there,</span>
+                <span class="note-line">Sign in with our test account:</span>
+                <span class="note-row"><span class="note-k">Email</span><span class="note-v">Cis5040test@gmail.com</span></span>
+                <span class="note-row"><span class="note-k">Password</span><span class="note-v">Test1234!</span></span>
+                <span class="note-sign">— Data Vibing</span>
+              </span>
+            </button>
+            <div class="phone-frame">
+              <iframe src="https://vmrtrucking.netlify.app/" title="Live preview of Expense Log, our final app" loading="lazy"></iframe>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -4174,14 +4235,20 @@
       });
     })();
 
-    /* ---------- Final product: show the screenshot and link once they are filled in ---------- */
-    $$('.final').forEach(function (box) {
-      var img = (box.getAttribute('data-image') || '').trim();
-      var link = (box.getAttribute('data-link') || '').trim();
-      if (img) $('.final-frame', box).innerHTML = '<img src="' + img.replace(/"/g, '') + '" alt="Our final app, as handed to Violeta" loading="lazy">';
-      var btn = $('.final-open', box);
-      if (link && btn) { btn.href = link; btn.hidden = false; }
-    });
+    /* ---------- Final product: the note opens on hover, focus, or tap ---------- */
+    (function () {
+      var note = $('#final-note');
+      if (!note) return;
+      function set(open) {
+        note.classList.toggle('is-open', open);
+        note.setAttribute('aria-expanded', String(open));
+        if (open) note.classList.add('was-opened');
+      }
+      note.addEventListener('click', function () { set(!note.classList.contains('is-open')); });
+      note.addEventListener('mouseenter', function () { note.classList.add('was-opened'); note.setAttribute('aria-expanded', 'true'); });
+      note.addEventListener('mouseleave', function () { if (!note.classList.contains('is-open')) note.setAttribute('aria-expanded', 'false'); });
+      note.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    })();
 
     /* ---------- Videos: turn a pasted YouTube / Vimeo / Google Drive / .mp4 link into a player ---------- */
     $$('.video-slot').forEach(function (slot) {
